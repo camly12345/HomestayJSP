@@ -28,7 +28,7 @@ public class RoomImpl implements RoomDao {
         }
         return list;
     }
-
+//Lấy tất cả các phòng thuộc về một loại phòng cụ thể (VD: tìm các phòng thuộc loại Đồi Thông).
     @Override
     public List<Room> findByRoomTypeId(int roomTypeId) {
         List<Room> list = new ArrayList<>();
@@ -46,7 +46,7 @@ public class RoomImpl implements RoomDao {
         }
         return list;
     }
-
+//Tìm 1 phòng duy nhất dựa vào khóa chính id.
     @Override
     public Room findById(int id) {
         String sql = "SELECT r.*, rt.name AS room_type_name, rt.price FROM rooms r JOIN room_types rt ON r.room_type_id = rt.id WHERE r.id = ?";
@@ -63,7 +63,7 @@ public class RoomImpl implements RoomDao {
         }
         return null;
     }
-
+//Tìm 1 phòng theo mã/số phòng (VD: "P101"), thường dùng trong AdminServlet để kiểm tra trùng mã phòng trước khi thêm hoặc sửa.
     @Override
     public Room findByCode(String code) {
         String sql = "SELECT r.*, rt.name AS room_type_name, rt.price FROM rooms r JOIN room_types rt ON r.room_type_id = rt.id WHERE r.code = ?";
@@ -80,12 +80,12 @@ public class RoomImpl implements RoomDao {
         }
         return null;
     }
-
+//countAvailable(int roomTypeId, Date checkIn, Date checkOut)
     @Override
     public int countAvailable(int roomTypeId, Date checkIn, Date checkOut) {
         // Tự động quét và hủy các đơn chuyển khoản quá hạn 1 phút
         data.dao.Database.getBookingDao().cancelExpiredBookings();
-
+        //nếu chưa có checkin và checkout
         if (checkIn == null || checkOut == null) {
             String sql = "SELECT COUNT(*) FROM rooms WHERE room_type_id = ? AND status = 1";
             try (Connection con = MySQLDriver.getConnection();
@@ -118,7 +118,7 @@ public class RoomImpl implements RoomDao {
         }
         return 0;
     }
-
+//Tìm 1 phòng trống đầu tiên thuộc loại roomTypeId để tự động gán vào đơn đặt phòng mới của khách.
     @Override
     public Room findFirstAvailableRoom(int roomTypeId, Date checkIn, Date checkOut) {
         // Tự động quét và hủy các đơn chuyển khoản quá hạn 1 phút
@@ -160,7 +160,7 @@ public class RoomImpl implements RoomDao {
         }
         return null;
     }
-
+//Kiểm tra xem một phòng cụ thể (roomId) có trống trong khoảng ngày checkIn–checkOut hay không (dùng khi lễ tân xếp phòng hoặc tạo đặt phòng tại quầy).
     @Override
     public boolean isRoomAvailable(int roomId, Date checkIn, Date checkOut) {
         data.dao.Database.getBookingDao().cancelExpiredBookings();

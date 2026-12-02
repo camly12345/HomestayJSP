@@ -72,9 +72,7 @@
                         </div>
                         <div class="card-body p-4 d-flex flex-column flex-grow-1">
                             <h5 class="fw-bold text-dark mb-2">${r.name}</h5>
-<!--                            <p class="text-muted small mb-3 flex-grow-1" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-                                ${r.description}
-                            </p>-->
+
                             
                             <div class="d-flex flex-wrap gap-2 py-2 border-top border-bottom my-3 text-secondary small">
                                 <span><i class="bi bi-people me-1 text-success"></i> ${r.capacity} khách</span>

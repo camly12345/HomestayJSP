@@ -19,7 +19,7 @@ public class BookingImpl implements BookingDao {
         "FROM bookings b " +
         "JOIN room_types rt ON b.room_type_id = rt.id " +
         "LEFT JOIN rooms r ON b.room_id = r.id ";
-
+// lấy toàn bộ đơn đặt phòng
     @Override
     public List<Booking> findAll() {
         List<Booking> list = new ArrayList<>();
@@ -35,7 +35,7 @@ public class BookingImpl implements BookingDao {
         }
         return list;
     }
-
+// dùng cho trang lịch sử đặt phòng của khách. lọc danh sách đơn đặt phòng của 1 tài khoản khách hàng cụ thể
     @Override
     public List<Booking> findByUserId(int userId) {
         List<Booking> list = new ArrayList<>();
@@ -53,7 +53,7 @@ public class BookingImpl implements BookingDao {
         }
         return list;
     }
-
+//tìm danh sách đơn theo số điện thoại
     @Override
     public List<Booking> findByPhone(String phone) {
         List<Booking> list = new ArrayList<>();
@@ -71,7 +71,7 @@ public class BookingImpl implements BookingDao {
         }
         return list;
     }
-
+//Lấy thông tin chi tiết của 1 đơn đặt phòng dựa vào khóa chính id. Trả về đối tượng Booking nếu tìm thấy, ngược lại trả về null.
     @Override
     public Booking findById(int id) {
         String sql = BASE_SELECT + "WHERE b.id = ?";
@@ -88,7 +88,7 @@ public class BookingImpl implements BookingDao {
         }
         return null;
     }
-
+// tìm kiếm đơn theo mã đơn
     @Override
     public Booking findByCode(String code) {
         String sql = BASE_SELECT + "WHERE b.code = ?";
@@ -105,7 +105,7 @@ public class BookingImpl implements BookingDao {
         }
         return null;
     }
-
+// thêm mới booking
     @Override
     public boolean insert(Booking b) {
         String sql = "INSERT INTO bookings(code, user_id, room_id, room_type_id, guest_name, guest_phone, guest_email, address, "
@@ -135,7 +135,7 @@ public class BookingImpl implements BookingDao {
             return false;
         }
     }
-
+//cập nhật trạng thái đơn booking 0 và 1
     @Override
     public boolean updateStatus(int id, String status) {
         String sql = "UPDATE bookings SET status = ? WHERE id = ?";

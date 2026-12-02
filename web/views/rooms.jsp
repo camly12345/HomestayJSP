@@ -164,12 +164,7 @@
                                     </div>
 
                                     <!-- TIỆN ÍCH DẠNG TAGS -->
-                                    <div class="d-flex flex-wrap gap-2 mb-4">
-                                        <span class="tag-facility"><i class="bi bi-wifi"></i> Wifi</span>
-                                        <span class="tag-facility"><i class="bi bi-snow"></i> Điều hòa</span>
-                                        <span class="tag-facility"><i class="bi bi-tv"></i> Tivi</span>
-                                        <span class="tag-facility"><i class="bi bi-droplet"></i> Nóng lạnh</span>
-                                    </div>
+                                    
 
                                     <!-- NÚT XEM CHI TIẾT -->
                                     <div class="text-end">

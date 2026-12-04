@@ -5,8 +5,8 @@
 -- 3. Rút gọn: bỏ size, cột bed chuyển thành INT (số lượng giường).
 -- 4. Thêm bảng payments lưu vết giao dịch.
 
-CREATE DATABASE IF NOT EXISTS `homestay` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `homestay`;
+-- CREATE DATABASE IF NOT EXISTS `homestay` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- USE `homestay`;
 
 SET NAMES 'utf8mb4';
 SET CHARACTER SET utf8mb4;

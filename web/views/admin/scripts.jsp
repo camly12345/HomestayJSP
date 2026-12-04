@@ -169,7 +169,7 @@
         }${!loop.last ? ',' : ''}
         </c:forEach>
     ];
-
+//Lưu giữ đối tượng biểu đồ đang hiển thị trên màn hình để có thể xóa đi vẽ lại mỗi khi người dùng đổi tháng hoặc năm.
     let revenueChart = null;
 
     function updateStatsChart() {

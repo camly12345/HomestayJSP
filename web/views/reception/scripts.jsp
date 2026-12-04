@@ -233,7 +233,7 @@
             badge.className = "badge bg-status-staying";
             badge.innerText = "ĐANG Ở";
         } else if (b.status === 'checkedout') {
-            badge.className = "badge bg-secondary";
+            badge.className = "badge bg-success";
             badge.innerText = "ĐÃ TRẢ PHÒNG";
         } else if (b.status === 'cancelled') {
             badge.className = "badge bg-dark";
@@ -413,7 +413,7 @@
             }
         });
     }
-
+//phân trang
     function setupPagination(rowClass, infoId, buttonsId, itemsPerPage, itemName) {
         const rows = Array.from(document.querySelectorAll('.' + rowClass));
         const totalItems = rows.length;

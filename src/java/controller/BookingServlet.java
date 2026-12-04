@@ -86,6 +86,13 @@ public class BookingServlet extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setCharacterEncoding("UTF-8");
 
+        HttpSession session = request.getSession(false);
+        User currentUser = (session != null) ? (User) session.getAttribute("user") : null;
+        if (currentUser == null) {
+            response.sendRedirect(request.getContextPath() + "/login?message=login_required");
+            return;
+        }
+
         try {
             int roomTypeId = Integer.parseInt(request.getParameter("roomTypeId"));
             String checkInStr = request.getParameter("checkIn");
@@ -108,20 +115,19 @@ public class BookingServlet extends HttpServlet {
                 return;
             }
 
+            if (!checkOutDate.after(checkInDate)) {
+                forwardWithError(request, response, rt, checkInStr, checkOutStr, guests, checkInDate, checkOutDate,
+                        "Ngày trả phòng phải sau ngày nhận phòng!");
+                return;
+            }
+
             RoomDao roomDao = Database.getRoomDao();
             Room availableRoom = roomDao.findFirstAvailableRoom(roomTypeId, checkInDate, checkOutDate);
 
             // Kiểm tra còn phòng trống không
             if (availableRoom == null) {
-                request.setAttribute("error", "Rất tiếc, không còn phòng trống cho loại phòng này trong khoảng thời gian bạn chọn. Vui lòng chọn ngày khác!");
-                request.setAttribute("roomType", rt);
-                request.setAttribute("checkIn", checkInStr);
-                request.setAttribute("checkOut", checkOutStr);
-                request.setAttribute("guests", String.valueOf(guests));
-                request.setAttribute("nights", API.nights(checkInDate, checkOutDate));
-                request.setAttribute("estimatedTotal", API.nights(checkInDate, checkOutDate) * rt.getPrice());
-                request.setAttribute("title", "Đặt Phòng - " + rt.getName());
-                request.getRequestDispatcher("/views/booking.jsp").forward(request, response);
+                forwardWithError(request, response, rt, checkInStr, checkOutStr, guests, checkInDate, checkOutDate,
+                        "Rất tiếc, không còn phòng trống cho loại phòng này trong khoảng thời gian bạn chọn. Vui lòng chọn ngày khác!");
                 return;
             }
 
@@ -129,17 +135,10 @@ public class BookingServlet extends HttpServlet {
             double totalPrice = nights * rt.getPrice();
             String code = API.genBookingCode();
 
-            HttpSession session = request.getSession(false);
-            User currentUser = (session != null) ? (User) session.getAttribute("user") : null;
-
             Booking bk = new Booking();
             bk.setCode(code);
-            if (currentUser != null) {
-                bk.setUserId(currentUser.getId());
-            }
-            if (availableRoom != null) {
-                bk.setRoomId(availableRoom.getId());
-            }
+            bk.setUserId(currentUser.getId());
+            bk.setRoomId(availableRoom.getId());
             bk.setRoomTypeId(roomTypeId);
             bk.setGuestName(guestName);
             bk.setGuestPhone(guestPhone);
@@ -165,5 +164,20 @@ public class BookingServlet extends HttpServlet {
             e.printStackTrace();
             response.sendRedirect(request.getContextPath() + "/rooms");
         }
+    }
+
+    private void forwardWithError(HttpServletRequest request, HttpServletResponse response, RoomType rt,
+            String checkInStr, String checkOutStr, int guests, Date checkInDate, Date checkOutDate, String errorMessage)
+            throws ServletException, IOException {
+        int nights = API.nights(checkInDate, checkOutDate);
+        request.setAttribute("error", errorMessage);
+        request.setAttribute("roomType", rt);
+        request.setAttribute("checkIn", checkInStr);
+        request.setAttribute("checkOut", checkOutStr);
+        request.setAttribute("guests", String.valueOf(guests));
+        request.setAttribute("nights", nights);
+        request.setAttribute("estimatedTotal", nights * rt.getPrice());
+        request.setAttribute("title", "Đặt Phòng - " + rt.getName());
+        request.getRequestDispatcher("/views/booking.jsp").forward(request, response);
     }
 }

@@ -33,6 +33,7 @@
 
             <div class="d-flex align-items-center gap-2">
                 <c:choose>
+
                     <c:when test="${not empty sessionScope.user}">
                         <div class="dropdown">
                             <button class="btn btn-outline-secondary rounded-pill dropdown-toggle d-flex align-items-center gap-2 py-1 px-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -40,20 +41,13 @@
                                 <span class="fw-semibold text-dark">${sessionScope.user.name}</span>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 mt-2">
-                                <li class="px-3 py-1 text-muted small">Vai trò: <strong>${sessionScope.user.role}</strong></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <c:if test="${sessionScope.user.admin}">
-                                    <li><a class="dropdown-item" href="${pageContext.request.contextPath}/admin"><i class="bi bi-speedometer2 me-2"></i>Quản trị hệ thống</a></li>
-                                </c:if>
-                                <c:if test="${sessionScope.user.admin || sessionScope.user.receptionist}">
-                                    <li><a class="dropdown-item" href="${pageContext.request.contextPath}/reception"><i class="bi bi-calendar-check me-2"></i>Bàn lễ tân</a></li>
-                                </c:if>
                                 <li><a class="dropdown-item" href="${pageContext.request.contextPath}/history"><i class="bi bi-clock-history me-2"></i>Lịch sử đặt phòng</a></li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li><a class="dropdown-item text-danger" href="${pageContext.request.contextPath}/logout"><i class="bi bi-box-arrow-right me-2"></i>Đăng xuất</a></li>
                             </ul>
                         </div>
                     </c:when>
+
                     <c:otherwise>
                         <a href="${pageContext.request.contextPath}/login" class="btn btn-success-custom btn-sm rounded-pill px-3">
                             <i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập

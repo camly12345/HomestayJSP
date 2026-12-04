@@ -118,7 +118,7 @@ public class AdminServlet extends HttpServlet {
         UserDao userDao = Database.getUserDao();
 
         HttpSession session = request.getSession();
-
+//thêm phòng
         try {
             if ("addRoom".equalsIgnoreCase(action)) {
                 String code = request.getParameter("code");
@@ -174,7 +174,7 @@ public class AdminServlet extends HttpServlet {
                 session.setAttribute("adminSuccess", "Đã xóa phòng thành công!");
                 tab = "rooms";
                 subTab = "roomList";
-
+//thêm loại phòng
             } else if ("addRoomType".equalsIgnoreCase(action)) {
                 String name = request.getParameter("name");
                 double price = Double.parseDouble(request.getParameter("price"));
@@ -221,7 +221,7 @@ public class AdminServlet extends HttpServlet {
                 int id = Integer.parseInt(request.getParameter("id"));
                 bookingDao.delete(id);
                 session.setAttribute("adminSuccess", "Đã xóa đơn đặt phòng!");
-                tab = "bookings";
+                //tab = "bookings";
 
             } else if ("updateBookingStatus".equalsIgnoreCase(action)) {
                 int id = Integer.parseInt(request.getParameter("id"));

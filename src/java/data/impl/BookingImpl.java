@@ -143,26 +143,13 @@ public class BookingImpl implements BookingDao {
              PreparedStatement sttm = con.prepareStatement(sql)) {
             sttm.setString(1, status);
             sttm.setInt(2, id);
-            boolean ok = sttm.executeUpdate() > 0;
-            
-            // Tự động cập nhật trạng thái phòng tương ứng
-            if (ok) {
-                Booking bk = findById(id);
-                if (bk != null && bk.getRoomId() != null) {
-                    if ("checkedin".equalsIgnoreCase(status)) {
-                        new RoomImpl().updateStatus(bk.getRoomId(), 0); // 0 = occupied
-                    } else if ("checkedout".equalsIgnoreCase(status) || "cancelled".equalsIgnoreCase(status)) {
-                        new RoomImpl().updateStatus(bk.getRoomId(), 1); // 1 = available
-                    }
-                }
-            }
-            return ok;
+            return sttm.executeUpdate() > 0;
         } catch (SQLException ex) {
             ex.printStackTrace();
             return false;
         }
     }
-
+//cập nhật trạng thái thanh toán pay_status
     @Override
     public boolean updatePayStatus(int id, String payStatus) {
         String sql = "UPDATE bookings SET pay_status = ? WHERE id = ?";
@@ -176,7 +163,7 @@ public class BookingImpl implements BookingDao {
             return false;
         }
     }
-
+//ếp phòng và đổi phòng: Hàm này phục vụ cho lễ tân/admin khi cần xếp phòng cho các đơn đặt mới chưa có số phòng (room_id đang là NULL)
     @Override
     public boolean assignRoom(int bookingId, int roomId) {
         String sql = "UPDATE bookings SET room_id = ? WHERE id = ?";
@@ -190,7 +177,7 @@ public class BookingImpl implements BookingDao {
             return false;
         }
     }
-
+//dùng để tự động hủy hàng loạt các đơn đặt phòng chuyển khoản quá hạn thanh toán (quá 1 phút),
     @Override
     public void cancelExpiredBookings() {
         String sql = "UPDATE bookings SET status = 'cancelled' "
@@ -230,7 +217,7 @@ public class BookingImpl implements BookingDao {
         }
         return 0;
     }
-
+// dùng đếm tổng số đơn đặt phòng hiện có trong bảng bookings và trả về một số nguyên
     @Override
     public int countActiveGuests() {
         String sql = "SELECT COUNT(*) FROM bookings WHERE status = 'checkedin'";
@@ -243,7 +230,7 @@ public class BookingImpl implements BookingDao {
         }
         return 0;
     }
-
+// tính tổng doanh thu
     @Override
     public double calculateTotalRevenue() {
         String sql = "SELECT SUM(total_price) FROM bookings WHERE pay_status = 'paid' OR status = 'checkedout'";

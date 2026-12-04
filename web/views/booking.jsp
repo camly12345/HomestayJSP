@@ -456,7 +456,7 @@
                     }
                 })
                 .catch(err => console.log('Polling err:', err));
-        }, 2000);
+        }, 2000);// 2 giây ở đây
     }
 </script>
 

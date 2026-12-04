@@ -23,10 +23,10 @@ public class HomeServlet extends HttpServlet {
 
         RoomTypeDao roomTypeDao = Database.getRoomTypeDao();
         List<RoomType> featuredRooms = roomTypeDao.findFeatured(3);
-        List<RoomType> allRoomTypes = roomTypeDao.findAll();
+        //List<RoomType> allRoomTypes = roomTypeDao.findAll();
 
         request.setAttribute("featuredRooms", featuredRooms);
-        request.setAttribute("allRoomTypes", allRoomTypes);
+        //request.setAttribute("allRoomTypes", allRoomTypes);
         request.setAttribute("title", "Núi Homestay - Nghỉ Dưỡng Yên Bình Tại Huế");
         request.getRequestDispatcher("/views/home.jsp").forward(request, response);
     }

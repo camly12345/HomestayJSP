@@ -61,7 +61,7 @@
             }
         });
     }
-
+    //phân trang
     // ==================== GENERIC PAGINATION FUNCTION ====================
     function setupPagination(rowClass, infoId, buttonsId, itemsPerPage, itemName) {
         const rows = Array.from(document.querySelectorAll('.' + rowClass));

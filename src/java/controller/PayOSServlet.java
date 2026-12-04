@@ -127,29 +127,30 @@ public class PayOSServlet extends HttpServlet {
             }
 
             // 2. Gọi trực tiếp API PayOS tạo link thanh toán & mã QR chuẩn
-            String scheme = request.getScheme();
-            String serverName = request.getServerName();
-            int serverPort = request.getServerPort();
-            String contextPath = request.getContextPath();
-            String baseUrl = scheme + "://" + serverName + (serverPort == 80 || serverPort == 443 ? "" : ":" + serverPort) + contextPath;
+            String scheme = request.getScheme();//giao thức http hoặc https
+            String serverName = request.getServerName(); // tên miền localhost
+            int serverPort = request.getServerPort();//cổng chạy
+            String contextPath = request.getContextPath(); // tên thư mục
+            String baseUrl = scheme + "://" + serverName + (serverPort == 80 || serverPort == 443 ? "" : ":" + serverPort) + contextPath; // ghép thành url gốc
 
-            String cancelUrl = baseUrl + "/booking?roomTypeId=" + roomTypeId;
-            String returnUrl = baseUrl + "/success?code=" + bookingCode;
+            String cancelUrl = baseUrl + "/booking?roomTypeId=" + roomTypeId; //Link PayOS chuyển về nếu khách bấm "Hủy" trên trang web PayOS.
+            String returnUrl = baseUrl + "/success?code=" + bookingCode; //Link PayOS chuyển về nếu khách thanh toán xong trên trang web PayOS.
             String description = ("Thanh toan don " + orderCode);
-            if (description.length() > 25) description = description.substring(0, 25);
-
+            if (description.length() > 25) description = description.substring(0, 25);//Nội dung chuyển khoản; PayOS/ngân hàng giới hạn tối đa 25 ký tự nên phải cắt bằng substring(0, 25) nếu dài hơn.
+//tạo chữ ký bảo mật
             String signData = "amount=" + amount + "&cancelUrl=" + cancelUrl + "&description=" + description + "&orderCode=" + orderCode + "&returnUrl=" + returnUrl;
+            //Băm signData bằng khóa bí mật CHECKSUM_KEY qua thuật toán HMAC-SHA256. Khi PayOS nhận request, PayOS cũng tự băm lại tương tự — nếu khớp mới chấp nhận tạo mã QR (chống bị sửa số tiền giữa đường).
             String signature = hmacSha256(signData, CHECKSUM_KEY);
 
             // Gửi HTTP POST tới https://api-merchant.payos.vn/v2/payment-requests
-            URL url = new URL("https://api-merchant.payos.vn/v2/payment-requests");
+            URL url = new URL("https://api-merchant.payos.vn/v2/payment-requests");//Mở kết nối HTTP tới endpoint tạo yêu cầu thanh toán của PayOS.
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("POST");
             conn.setRequestProperty("x-client-id", CLIENT_ID);
             conn.setRequestProperty("x-api-key", API_KEY);
-            conn.setRequestProperty("Content-Type", "application/json");
+            conn.setRequestProperty("Content-Type", "application/json");//Báo cho PayOS biết dữ liệu gửi lên có định dạng JSON.
             conn.setDoOutput(true);
-
+//Đóng gói JSON & gửi đi
             String jsonPayload = String.format("{\"orderCode\":%d,\"amount\":%d,\"description\":\"%s\",\"cancelUrl\":\"%s\",\"returnUrl\":\"%s\",\"signature\":\"%s\"}",
                     orderCode, amount, description, cancelUrl, returnUrl, signature);
 
@@ -157,7 +158,7 @@ public class PayOSServlet extends HttpServlet {
                 byte[] input = jsonPayload.getBytes(StandardCharsets.UTF_8);
                 os.write(input, 0, input.length);
             }
-
+//đọc kết quả payos gửi về
             int responseCode = conn.getResponseCode();
             BufferedReader in = new BufferedReader(new InputStreamReader(
                     responseCode >= 200 && responseCode < 300 ? conn.getInputStream() : conn.getErrorStream(), StandardCharsets.UTF_8));
@@ -184,7 +185,7 @@ public class PayOSServlet extends HttpServlet {
             out.print("{\"success\":false,\"message\":\"Lỗi hệ thống: " + e.getMessage() + "\"}");
         }
     }
-
+//Khởi tạo bộ băm HMAC-SHA256 chuẩn của Java
     private static String hmacSha256(String data, String key) {
         try {
             Mac mac = Mac.getInstance("HmacSHA256");
@@ -200,7 +201,7 @@ public class PayOSServlet extends HttpServlet {
             throw new RuntimeException("Failed to calculate HMAC-SHA256", e);
         }
     }
-
+//Cách tách nhanh giá trị chuỗi từ JSON mà không cần cài thêm thư viện ngoài (như Gson/Jackson):
     private static String extractJsonField(String json, String field) {
         String pattern = "\"" + field + "\":\"";
         int start = json.indexOf(pattern);

@@ -21,15 +21,15 @@
 
         <form action="${pageContext.request.contextPath}/register" method="POST">
             <div class="mb-3">
-                <label class="form-label small fw-semibold text-secondary">Họ và tên</label>
-                <input type="text" name="name" class="form-control" required 
+                <label class="form-label small fw-semibold text-secondary">Họ và tên*</label>
+                <input type="text" name="name" class="form-control" required >
 
             </div>
 
             <div class="mb-3">
-                <label class="form-label small fw-semibold text-secondary">Địa chỉ Email</label>
+                <label class="form-label small fw-semibold text-secondary">Địa chỉ Emai*</label>
                 <input type="text" name="email" class="form-control ${not empty sessionScope.err_email ? 'is-invalid' : ''}" 
-                       required 
+                       required >
 
                 <c:if test="${not empty sessionScope.err_email}">
                     <span class="text-danger small fw-semibold mt-1 d-block">
@@ -39,9 +39,9 @@
             </div>
 
             <div class="mb-3">
-                <label class="form-label small fw-semibold text-secondary">Số điện thoại</label>
+                <label class="form-label small fw-semibold text-secondary">Số điện thoại*</label>
                 <input type="text" name="phone" class="form-control ${not empty sessionScope.err_phone ? 'is-invalid' : ''}" 
-                       required  
+                       required > 
 
                 <c:if test="${not empty sessionScope.err_phone}">
                     <span class="text-danger small fw-semibold mt-1 d-block">
@@ -51,14 +51,14 @@
             </div>
 
             <div class="mb-3">
-                <label class="form-label small fw-semibold text-secondary">Mật khẩu</label>
+                <label class="form-label small fw-semibold text-secondary">Mật khẩu*</label>
                 <input type="password" name="password" class="form-control" required 
             </div>
 
             <div class="mb-4">
-                <label class="form-label small fw-semibold text-secondary">Xác nhận mật khẩu</label>
+                <label class="form-label small fw-semibold text-secondary">Xác nhận mật khẩu*</label>
                 <input type="password" name="repassword" class="form-control ${not empty sessionScope.err_repassword ? 'is-invalid' : ''}" 
-                       required 
+                       required >
                 <c:if test="${not empty sessionScope.err_repassword}">
                     <span class="text-danger small fw-semibold mt-1 d-block">
                         <i class="bi bi-exclamation-circle me-1"></i>${sessionScope.err_repassword}

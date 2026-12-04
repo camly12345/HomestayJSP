@@ -50,7 +50,7 @@
                         <td>
                             <c:choose>
                                 <c:when test="${not empty b.guestEmail}">${b.guestName}</c:when>
-                                <c:otherwise><span class="text-muted small">Khách tự đặt</span></c:otherwise>
+                                <c:otherwise><span class="text-muted small">Đặt tại quầy</span></c:otherwise>
                             </c:choose>
                         </td>
                         <td><span class="badge bg-light text-dark border font-monospace">${not empty b.roomCode ? b.roomCode : b.roomTypeName}</span></td>

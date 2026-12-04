@@ -49,54 +49,7 @@
         </c:forEach>
     ];
 
-    // ==================== 1. POPULATE GRID VIEW STATUS TODAY ====================
-    function populateGridView() {
-        roomsList.forEach(r => {
-            const header = document.getElementById("gridHeader_" + r.id);
-            const statusText = document.getElementById("gridStatusText_" + r.id);
-            const guestInfo = document.getElementById("gridGuestInfo_" + r.id);
-            const footer = document.getElementById("gridFooter_" + r.id);
-
-            if (!header) return;
-
-            // Tìm booking của phòng này bao trùm hôm nay
-            const activeBooking = bookingsList.find(b => {
-                if (b.roomId !== r.id && b.roomCode !== r.code) return false;
-                if (b.status === 'cancelled' || b.status === 'checkedout') return false;
-                return (b.checkIn <= todayStr && b.checkOut > todayStr);
-            });
-
-            // Tìm booking sắp đến hôm nay (checkIn == todayStr)
-            const comingBooking = bookingsList.find(b => {
-                if (b.roomId !== r.id && b.roomCode !== r.code) return false;
-                if (b.status === 'cancelled' || b.status === 'checkedout') return false;
-                return (b.checkIn === todayStr && b.status !== 'checkedin');
-            });
-
-            if (activeBooking && activeBooking.status === 'checkedin') {
-                // Đang ở (Amber/Yellow)
-                header.className = "room-grid-header bg-status-staying";
-                statusText.innerText = "ĐANG Ở";
-                guestInfo.innerHTML = '<span class="fw-bold text-dark"><i class="bi bi-person-fill me-1"></i> ' + activeBooking.guestName + '</span>';
-                footer.innerHTML = '<button type="button" class="btn btn-sm btn-dark w-100 fw-bold" onclick="showBookingDetailById(' + activeBooking.id + ')">Xem chi tiết</button>';
-            } else if (comingBooking || (activeBooking && activeBooking.status !== 'checkedin')) {
-                // Sắp đến (Red)
-                const bk = comingBooking || activeBooking;
-                header.className = "room-grid-header bg-status-coming";
-                statusText.innerText = "SẮP ĐẾN";
-                guestInfo.innerHTML = '<span class="fw-bold text-danger"><i class="bi bi-person-fill me-1"></i> ' + bk.guestName + '</span>';
-                footer.innerHTML = '<button type="button" class="btn btn-sm btn-danger w-100 fw-bold" onclick="showBookingDetailById(' + bk.id + ')">Xem chi tiết</button>';
-            } else {
-                // Trống (Green)
-                header.className = "room-grid-header bg-status-empty";
-                statusText.innerText = "PHÒNG TRỐNG";
-                guestInfo.innerHTML = '<span class="text-muted"><i class="bi bi-door-open me-1"></i> Phòng sẵn sàng</span>';
-                footer.innerHTML = '<button type="button" class="btn btn-sm btn-outline-success w-100 fw-bold" onclick="openWalkInForRoom(' + r.id + ', \'' + r.code + '\')"><i class="bi bi-plus-circle me-1"></i> Tạo đặt phòng</button>';
-            }
-        });
-    }
-
-    // ==================== 2. TIMELINE VIEW ENGINE ====================
+    // ==================== 1. TIMELINE VIEW ENGINE ====================
     let timelineStartDate = new Date();
     timelineStartDate.setHours(0, 0, 0, 0);
 
@@ -352,16 +305,11 @@
 
     // ==================== 4. MODAL ĐẶT PHÒNG TRỰC TIẾP (WALK-IN) ====================
     function openWalkInModal() {
-        // Thiết lập mặc định
-        const tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-
-        document.getElementById("walkInCheckIn").value = todayStr;
-        document.getElementById("walkInCheckOut").value = formatDateYYYYMMDD(tomorrow);
+        document.getElementById("walkInCheckIn").value = "";
+        document.getElementById("walkInCheckOut").value = "";
         document.getElementById("walkInCheckIn").min = todayStr;
         document.getElementById("walkInCheckOut").min = todayStr;
 
-        calculateWalkInPrice();
         validateWalkInDates();
 
         new bootstrap.Modal(document.getElementById("walkInModal")).show();
@@ -391,12 +339,12 @@
         const checkInVal = document.getElementById("walkInCheckIn").value;
         const checkOutVal = document.getElementById("walkInCheckOut").value;
 
-        let nights = 1;
+        let nights = 0;
         if (checkInVal && checkOutVal) {
             const d1 = new Date(checkInVal);
             const d2 = new Date(checkOutVal);
             const diffTime = d2.getTime() - d1.getTime();
-            nights = Math.max(1, Math.round(diffTime / (1000 * 60 * 60 * 24)));
+            nights = Math.max(0, Math.round(diffTime / (1000 * 60 * 60 * 24)));
         }
 
         const total = price * nights;
@@ -420,7 +368,11 @@
 
         calculateWalkInPrice();
 
-        if (!checkInVal || !checkOutVal) return;
+        if (!checkInVal || !checkOutVal) {
+            conflictAlert.classList.add('d-none');
+            submitBtn.disabled = false;
+            return;
+        }
 
         // Kiểm tra ngày trả phải sau ngày nhận
         if (checkOutVal <= checkInVal) {
@@ -529,7 +481,6 @@
 
     // ==================== INITIALIZATION ====================
     document.addEventListener('DOMContentLoaded', () => {
-        populateGridView();
         renderTimeline();
         setupPagination('reception-booking-row', 'receptionPaginationInfo', 'receptionPaginationButtons', 10, 'đơn');
     });

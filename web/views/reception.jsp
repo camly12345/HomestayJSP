@@ -98,38 +98,6 @@
         .border-status-staying { border-color: #f59e0b !important; }
         .border-status-coming { border-color: #ef4444 !important; }
 
-        /* Grid Room Card */
-        .room-grid-card {
-            background: #ffffff;
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-            transition: transform 0.2s, box-shadow 0.2s;
-            display: flex;
-            flex-column: column;
-            justify-content: space-between;
-        }
-        .room-grid-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-        }
-        .room-grid-header {
-            padding: 12px 16px;
-            font-weight: 700;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .room-grid-body {
-            padding: 16px;
-        }
-        .room-grid-footer {
-            padding: 10px 16px;
-            background-color: #f8fafc;
-            border-top: 1px solid #f1f5f9;
-        }
-
         /* Timeline View */
         .timeline-container {
             background: #ffffff;
@@ -292,9 +260,6 @@
         <div class="d-flex align-items-center gap-2">
             <!-- View Switcher -->
             <div class="d-flex bg-black bg-opacity-20 rounded-3 p-1">
-                <a href="${pageContext.request.contextPath}/reception?view=grid" class="view-btn ${view == 'grid' ? 'active' : ''}" title="Sơ đồ phòng (Lưới)">
-                    <i class="bi bi-grid-fill fs-6"></i>
-                </a>
                 <a href="${pageContext.request.contextPath}/reception?view=timeline" class="view-btn ${view == 'timeline' ? 'active' : ''}" title="Dòng thời gian (Timeline)">
                     <i class="bi bi-calendar2-range-fill fs-6"></i>
                 </a>
@@ -349,17 +314,12 @@
             </div>
         </div>
 
-        <!-- ==================== VIEW 1: SƠ ĐỒ PHÒNG (GRID VIEW) ==================== -->
-        <c:if test="${view == 'grid'}">
-            <%@include file="reception/view_grid.jsp" %>
-        </c:if>
-
-        <!-- ==================== VIEW 2: DÒNG THỜI GIAN (TIMELINE VIEW) ==================== -->
+        <!-- ==================== VIEW 1: DÒNG THỜI GIAN (TIMELINE VIEW) ==================== -->
         <c:if test="${view == 'timeline'}">
             <%@include file="reception/view_timeline.jsp" %>
         </c:if>
 
-        <!-- ==================== VIEW 3: DANH SÁCH BẢNG (TABLE VIEW) ==================== -->
+        <!-- ==================== VIEW 2: DANH SÁCH BẢNG (TABLE VIEW) ==================== -->
         <c:if test="${view == 'table'}">
             <%@include file="reception/view_table.jsp" %>
         </c:if>

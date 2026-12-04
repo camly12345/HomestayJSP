@@ -54,8 +54,8 @@ public class ReceptionServlet extends HttpServlet {
 
         String today = new SimpleDateFormat("yyyy-MM-dd").format(new java.util.Date());
         String view = request.getParameter("view");
-        if (view == null || view.isEmpty()) {
-            view = "grid"; // 'grid', 'timeline', 'table'
+        if (view == null || view.isEmpty() || "grid".equals(view)) {
+            view = "timeline"; // 'timeline', 'table'
         }
 
         request.setAttribute("rooms", rooms);
@@ -76,7 +76,7 @@ public class ReceptionServlet extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         String action = request.getParameter("action");
         String view = request.getParameter("view");
-        if (view == null || view.isEmpty()) view = "grid";
+        if (view == null || view.isEmpty() || "grid".equals(view)) view = "timeline";
 
         RoomDao roomDao = Database.getRoomDao();
         BookingDao bookingDao = Database.getBookingDao();

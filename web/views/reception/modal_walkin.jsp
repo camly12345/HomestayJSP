@@ -27,7 +27,7 @@
                     <div class="row g-3 mb-4">
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold text-secondary">Chọn phòng *</label>
-                            <select name="roomId" id="walkInRoomSelect" class="form-select" required onchange="calculateWalkInPrice()">
+                            <select name="roomId" id="walkInRoomSelect" class="form-select" required onchange="validateWalkInDates()">
                                 <c:forEach var="rm" items="${rooms}">
                                     <option value="${rm.id}" data-price="${rm.price}" data-code="${rm.code}" data-type="${rm.roomTypeName}">
                                         Phòng ${rm.code} (${rm.roomTypeName}) - <fmt:formatNumber value="${rm.price}" pattern="#,###" /> đ
@@ -41,7 +41,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold text-secondary">Ngày nhận phòng *</label>
-                            <input type="date" name="checkIn" id="walkInCheckIn" class="form-control" value="${today}" required onchange="validateWalkInDates()">
+                            <input type="date" name="checkIn" id="walkInCheckIn" class="form-control" required onchange="validateWalkInDates()">
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold text-secondary">Ngày trả phòng *</label>

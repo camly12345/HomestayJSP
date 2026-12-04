@@ -273,7 +273,7 @@ public class AdminServlet extends HttpServlet {
                     }
                 } catch (Exception ignored) {}
 
-                return request.getContextPath() + "/images/rooms/" + newFileName;
+                return "images/rooms/" + newFileName;
             }
         } catch (Exception ex) {
             System.err.println("handleFileUpload error: " + ex.getMessage());

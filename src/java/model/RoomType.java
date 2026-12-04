@@ -65,12 +65,18 @@ public class RoomType {
             if (!fileName.contains(".")) {
                 fileName += ".jpg";
             }
-            return "/Homestay/images/rooms/" + fileName;
+            return "images/rooms/" + fileName;
         }
-        if (img.startsWith("http://") || img.startsWith("https://") || img.startsWith("/")) {
+        if (img.startsWith("http://") || img.startsWith("https://")) {
             return img;
         }
-        return "/Homestay/" + img;
+        if (img.startsWith("/Homestay/")) {
+            return img.substring("/Homestay/".length());
+        }
+        if (img.startsWith("/")) {
+            return img.substring(1);
+        }
+        return img;
     }
 
     public void setImage(String image) { this.image = image; }
